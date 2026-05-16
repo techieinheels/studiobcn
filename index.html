@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Studio Boutique — Business Plan BCN</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#faf9f7;color:#1c1917;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.serif{font-family:Georgia,"Times New Roman",serif}
+#app{padding:20px 12px;padding-bottom:max(20px,env(safe-area-inset-bottom));min-height:100vh}
+.wrap{max-width:900px;margin:0 auto}
+.hdr{text-align:center;margin-bottom:22px}
+.hdr .eyebrow{font-size:9.5px;letter-spacing:4px;color:#b45309;font-weight:700;text-transform:uppercase;margin-bottom:3px}
+.hdr h1{font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:400;margin:0;line-height:1.2}
+.hdr p{color:#a8a29e;font-size:11.5px;margin:8px 0 0}
+.tabs{display:flex;gap:3;margin-bottom:16;background:#fff;border-radius:10px;padding:3;border:1px solid #e7e5e4;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:1;min-width:max-content;padding:10px 8px;border-radius:8px;cursor:pointer;border:none;font-family:inherit;background:transparent;color:#a8a29e;font-size:10.5px;font-weight:600;white-space:nowrap;touch-action:manipulation}
+.tab-btn.active{background:#b45309;color:#fff}
+.panel{display:none}
+.panel.active{display:block}
+.box{background:#fff;border-radius:12px;padding:16;margin-bottom:10;border:1px solid #e5e5e5}
+.box.hl{background:#fffbf5;border-color:#fde68a}
+.box.warn{background:#fffbeb;border-color:#fde68a}
+.tag{font-size:10px;color:#b45309;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+.box h3.serif{font-size:18px;font-weight:400;margin:0 0 8px}
+.box p,.box .txt{font-size:12.5px;color:#57534e;margin:0;line-height:1.6}
+.box p.italic{font-size:14px;font-style:italic;color:#44403c;line-height:1.65}
+.grid-4{display:grid;grid-template-columns:repeat(2,1fr);gap:6;margin-bottom:10}
+@media(min-width:520px){.grid-4{grid-template-columns:repeat(4,1fr)}}
+.grid-3{display:grid;grid-template-columns:1fr;gap:6;margin-bottom:8}
+@media(min-width:400px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.grid-2{display:grid;grid-template-columns:1fr;gap:8}
+@media(min-width:480px){.grid-2{grid-template-columns:1fr 1fr}}
+.stat{background:#fff;border-radius:9px;padding:10px 12px;border:1px solid #e7e5e4;text-align:center}
+.stat .lbl{font-size:9.5px;color:#a8a29e;font-weight:600;text-transform:uppercase;margin-bottom:3px;letter-spacing:.5px}
+.stat .val{font-size:17px;font-weight:700;color:#1c1917}
+.stat .note{font-size:10px;color:#a8a29e;margin-top:2px}
+.pillar{margin-bottom:9;padding-left:12;border-left:3px solid rgba(180,83,9,.19)}
+.pillar .t{font-size:12.5px;font-weight:700;margin-bottom:2px}
+.pillar .d{font-size:11.5px;color:#57534e;line-height:1.5}
+.sc-card{background:#fafaf9;border-radius:9px;padding:12;border:1px solid #e5e5e5}
+.sc-card.rec{border-color:rgba(180,83,9,.25)}
+.sc-badge{font-size:9px;background:#b45309;color:#fff;border-radius:4px;padding:2px 6px;display:inline-block;margin-bottom:4px;font-weight:700}
+.sc-name{font-size:13px;font-weight:700;margin-bottom:3px}
+.sc-desc{font-size:11.5px;color:#57534e;line-height:1.45}
+.pros-cons .lbl{font-size:10px;font-weight:700;margin-bottom:3px}
+.pros-cons .lbl.green{color:#15803d}
+.pros-cons .lbl.red{color:#dc2626}
+.pros-cons .item{font-size:11px;color:#57534e;padding-left:10px;position:relative;margin-bottom:1px}
+.pros-cons .item .mark{position:absolute;left:0;font-weight:700}
+.pros-cons .item .mark.green{color:#15803d}
+.pros-cons .item .mark.red{color:#dc2626}
+.bullet{font-size:11.5px;color:#57534e;margin-bottom:4px;padding-left:12px;position:relative;line-height:1.5}
+.bullet .dot{position:absolute;left:0;color:#b45309;font-weight:700}
+.bullet .bang{position:absolute;left:0;color:#dc2626;font-weight:700}
+.sec-title{border-left:4px solid;padding-left:11px;margin-bottom:10px}
+.sec-title .t{font-size:12.5px;font-weight:700}
+.model-row{margin-bottom:5px;padding-left:12;display:grid;grid-template-columns:1fr;gap:4px}
+@media(min-width:520px){.model-row{grid-template-columns:155px 1fr;gap:8px;align-items:baseline}}
+.model-row .l{font-size:12px;font-weight:700;color:#44403c}
+.model-row .d{font-size:11.5px;color:#57534e;line-height:1.45}
+.schedule-row{display:grid;grid-template-columns:1fr;gap:4px;padding:6px 0;border-bottom:1px solid #fafaf9}
+@media(min-width:480px){.schedule-row{grid-template-columns:130px 120px 1fr;gap:8px;align-items:center}}
+.schedule-row:last-child{border-bottom:none}
+.schedule-row .h{font-weight:700;color:#b45309;font-size:11}
+.schedule-row .c{font-weight:600;font-size:11.5}
+.schedule-row .w{color:#a8a29e;font-size:11}
+.scenario-picker{display:flex;flex-direction:column;gap:6;margin-bottom:12}
+@media(min-width:480px){.scenario-picker{flex-direction:row}}
+.sc-btn{flex:1;padding:12px 10px;border-radius:9px;cursor:pointer;font-family:inherit;border:1px solid #e5e5e5;background:#fff;text-align:left;touch-action:manipulation}
+.sc-btn.active{border:2px solid #b45309;background:#fffbf5}
+.sc-btn .n{font-size:11.5px;font-weight:700;color:#44403c}
+.sc-btn.active .n{color:#b45309}
+.sc-btn .t{font-size:10px;color:#a8a29e;margin-top:1px}
+.line-item{padding:6px 0;border-bottom:1px solid #fafaf9}
+.line-item .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.line-item .label{font-size:12.5;color:#44403c}
+.line-item .amt{font-size:13;font-weight:700;color:#b45309;flex-shrink:0}
+.line-item .note{font-size:10.5;color:#a8a29e;margin-top:1px;line-height:1.4}
+.fixed-item{padding:5px 0;border-bottom:1px solid #fafaf9}
+.fixed-item .row{display:flex;justify-content:space-between;font-size:12.5;gap:12px}
+.fixed-item .note{font-size:10.5;color:#a8a29e;margin-top:1px}
+.total-row{display:flex;justify-content:space-between;padding:10px 0 3px;border-top:2px solid #e5e5e5;margin-top:6px;font-weight:700}
+.timeline-row{margin-bottom:8;display:grid;grid-template-columns:1fr;gap:4px;padding-bottom:8;border-bottom:1px solid #fafaf9}
+@media(min-width:520px){.timeline-row{grid-template-columns:140px 70px 1fr;gap:8px}}
+.timeline-row.last{border-bottom:2px solid #e5e5e5}
+.slider-wrap{display:flex;align-items:center;gap:10px}
+input[type=range]{flex:1;accent-color:#b45309;height:32px}
+.occ-val{font-weight:700;font-size:22px;min-width:50px;text-align:right}
+.rev-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #fafaf9}
+.rev-row .left{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.rev-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.roadmap-item{margin-bottom:6px;padding:8px 10px;border-radius:8px;background:#fafaf9;border-left:3px solid}
+.roadmap-item .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+.metric-card{background:#fff;border-radius:8px;padding:10px;border:1px solid #fde68a}
+.metric-card .lbl{font-size:9.5px;color:#a8a29e;font-weight:600;text-transform:uppercase;margin-bottom:2px}
+.metric-card .val{font-size:15px;font-weight:700;color:#b45309;margin-bottom:2px}
+.metric-card .note{font-size:10.5px;color:#78716c}
+.founder-role{font-size:13.5px;font-weight:700;margin-bottom:6px}
+.founder-task{font-size:11.5px;color:#57534e;padding-left:10px;position:relative;line-height:1.4}
+.founder-task .arrow{position:absolute;left:0;color:#b45309}
+.founder-note{font-size:11px;background:#fffbf5;border-radius:6px;padding:5px 10px;color:#78716c;border:1px solid #fde68a;margin-top:8px}
+.comp-box{cursor:pointer}
+.comp-hdr{display:flex;justify-content:space-between;gap:8px}
+.comp-hdr h4{font-size:13.5px;font-weight:700;margin:0}
+.threat-badge{font-size:9px;font-weight:700;padding:1px 7px;border-radius:20px;display:inline-block}
+.comp-loc{color:#78716c;font-size:11px;margin:2px 0 0}
+.comp-toggle{color:#d6d3d1;font-size:18px;align-self:center;flex-shrink:0}
+.comp-body{margin-top:10px;padding-top:10px;border-top:1px solid #f5f5f4}
+.comp-list .item{font-size:11px;color:#57534e;margin-bottom:2px;padding-left:10px;position:relative}
+.comp-list .item .m{position:absolute;left:0;font-weight:700}
+.adv-item{margin-bottom:6px;padding-left:12px;position:relative;font-size:12px}
+.adv-item .chk{position:absolute;left:0;color:#15803d;font-weight:700}
+.risk-sev{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;flex-shrink:0;margin-left:8px}
+.risk-mit{background:#f0fdf4;border-radius:6px;padding:6px 10px;margin-top:4px}
+.risk-mit .lbl{font-size:10px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:.5px}
+.risk-mit .txt{font-size:11.5;color:#166534;line-height:1.45}
+canvas.chart{width:100%;display:block;height:auto}
+.footer{text-align:center;margin-top:18px;color:#d6d3d1;font-size:10px}
+strong{color:inherit}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+"use strict";
+
+const accent = "#b45309";
+const green = "#15803d";
+const red = "#dc2626";
+
+const INVEST_LABELS = {
+  reforma: "Reforma integral del local",
+  calefaccion: "Sistema calefacción infrarroja 35°C",
+  recoveryEquip: "Equipamiento Recovery Room",
+  equipClase: "Equipamiento sala de clases",
+  coffeeCorner: "Coffee corner",
+  branding: "Branding y presencia digital",
+  licencias: "Proyecto técnico y licencias",
+  tech: "Software de reservas",
+  mobiliario: "Mobiliario recepción y lounge",
+  formacion: "Formación pilates mat (2 fundadoras)",
+  workingCapital: "Fondo de maniobra (5 meses)"
+};
+
+const FIXED_LABELS = {
+  alquiler: "Alquiler",
+  instructoresExt: "Instructores externos",
+  limpieza: "Limpieza",
+  energia: "Energía",
+  seguros: "Seguros",
+  marketing: "Marketing",
+  software: "Software y licencias",
+  coffee: "Café (insumos)",
+  misc: "Misceláneo / gestoría"
+};
+
+const SCENARIOS = {
+  solo: {
+    id: "solo", name: "Estudio Único", badge: "Recomendado para arrancar",
+    tagline: "Un local, máxima calidad, comunidad íntima",
+    description: "El modelo boutique definitivo. Un único estudio donde la experiencia es inimitable y la fundadora es la marca. Objetivo: ser el mejor estudio de BCN en su zona, no el más grande.",
+    pros: ["Operación simple — las fundadoras lo controlan todo", "Menor riesgo financiero inicial", "Comunidad íntima que una franquicia no puede copiar", "Rentabilidad más rápida"],
+    cons: ["Crecimiento limitado por la capacidad física", "Ingresos techo ~25K€/mes", "Dependencia operativa de las fundadoras"],
+    invest: { reforma:28000, calefaccion:14000, recoveryEquip:9000, equipClase:5000, coffeeCorner:3500, branding:3500, licencias:4000, tech:1200, mobiliario:2500, formacion:1400, workingCapital:15000 },
+    investNotes: {
+      reforma:"Tabiquería, 2 vestuarios con ducha, sala recovery, acabados. Con carencia de alquiler durante obra.",
+      calefaccion:"Core del negocio. Aislamiento térmico correcto = mitad de factura eléctrica. Instalador especializado.",
+      recoveryEquip:"Ice bath ~5.000€ + cabina infrarrojos ~4.000€. Sin sauna ni presoterapia (fase 2).",
+      equipClase:"12 mats calidad + bandas, bloques, aros. Sonido integrado + mood lighting.",
+      coffeeCorner:"Máquina semi-pro (renting o second-hand). Fontanería incluida en la reforma.",
+      branding:"Web: coste 0 (desarrolladores del equipo o IA). Dominio ~15€/año. Registro marca OEPM ~250€.",
+      licencias:"Arquitecto + licencia Ayuntamiento BCN. Puede tardar 2-5 meses — planificar con margen.",
+      tech:"Momence/Mindbody. ClassPass y Urban Sports Club: alta GRATUITA, sin cuota fija. Solo comisión por reserva (~50-70% del precio de la clase).",
+      mobiliario:"Mínimo viable. 2-3 sofás + barra alta. Sin excesos en año 0.",
+      formacion:"2 × ~700€ Pilates10 Academy BCN (102h, EuropeActive). Obligatorio antes de abrir.",
+      workingCapital:"5 meses de costes fijos. Cubre el periodo hasta break-even. Un banco lo exigirá."
+    },
+    fixed: { alquiler:2800, instructoresExt:2400, limpieza:650, energia:900, seguros:380, marketing:350, software:220, coffee:180, misc:200 },
+    fixedNotes: {
+      alquiler:"Zona secundaria premium Sarrià-Sant Gervasi. Negociar 2-3 meses de carencia.",
+      instructoresExt:"2 instructores heated, ~30€/clase × ~80 clases/mes. Variable real.",
+      limpieza:"Vestuarios + sala + recovery diario. Crítico en estudio de calor.",
+      energia:"Con buen aislamiento. Sin él puede ser 1.500-2.000€. Invertir en aislamiento.",
+      seguros:"RC deportiva obligatoria. Cubre alumnos + local + instructores.",
+      marketing:"Ads locales, gestión RRSS, programa referidos.",
+      software:"Momence + SGAE licencia música.",
+      coffee:"Grano, leche, consumibles. Sin coste vasos — los produce la fundadora.",
+      misc:"Gestoría mensual, mantenimiento, imprevistos."
+    },
+    scaleNote:"El beneficio del año 2 se reparte entre las fundadoras o se reinvierte en mejorar la experiencia (sauna recovery, equipo, formación extra)."
+  },
+  multi: {
+    id: "multi", name: "Expansión Selectiva", badge: "Horizonte 5 años",
+    tagline: "2-3 estudios en 5 años, misma esencia",
+    description: "Mismo concepto, misma calidad, nuevas zonas. Local 1 (Sarrià) como flagship. Local 2 en año 3-4 (Gràcia o Eixample). La marca y el sistema escalan — la cerámica y la esencia también.",
+    pros: ["Mayor potencial de ingresos y valoración", "Economías de escala en branding y tech", "Atractivo para inversores o exit en año 5-7", "Marca ciudad reconocible"],
+    cons: ["Mayor complejidad operativa desde año 3", "Necesita Head Instructor de confianza para local 2", "Riesgo de diluir la esencia si se escala rápido", "Más capital y tiempo de las fundadoras"],
+    invest: { reforma:28000, calefaccion:14000, recoveryEquip:9000, equipClase:5000, coffeeCorner:3500, branding:5000, licencias:4000, tech:2000, mobiliario:2500, formacion:1400, workingCapital:18000 },
+    investNotes: {
+      reforma:"Igual que Estudio Único. Diseñar con visual replicable para futuros locales.",
+      calefaccion:"Mismo sistema. En local 2 el proveedor puede ofrecer descuento por volumen.",
+      recoveryEquip:"MVR igual. Local 2 puede incluir sauna si el espacio lo permite.",
+      equipClase:"12 mats. Negociar descuento de volumen para pedido local 2.",
+      coffeeCorner:"Mismo setup. El roaster partner también escala a local 2.",
+      branding:"Inversión extra para crear un sistema de marca que no dependa de una sola persona.",
+      licencias:"Mismo proceso. Empezar a buscar local 2 en paralelo a año 2.",
+      tech:"Momence multi-location o Mindbody Business desde el inicio. Más caro pero necesario para escalar.",
+      mobiliario:"Mismo mínimo viable. Sistema visual consistente entre locales.",
+      formacion:"Igual. Head Instructor local 2: contratar año 2, formar internamente en año 3.",
+      workingCapital:"Ampliado. Local 2 requerirá otro fondo de maniobra similar (~15K€) en año 3-4."
+    },
+    fixed: { alquiler:2800, instructoresExt:2400, limpieza:650, energia:900, seguros:380, marketing:500, software:300, coffee:180, misc:250 },
+    fixedNotes: {
+      alquiler:"Local 1: igual. Local 2 (año 3-4): presupuestar 3.000-3.500€/mes en Gràcia/Eixample.",
+      instructoresExt:"Mismo modelo local 1. Local 2: añadir Head Instructor fijo (~2.500€/mes).",
+      limpieza:"Mismo. Negociar empresa multi-sede en la expansión.",
+      energia:"Mismo presupuesto por local.",
+      seguros:"RC multi-sede suele salir más barata que dos pólizas separadas.",
+      marketing:"Más inversión para construir marca ciudad, no solo local.",
+      software:"Mindbody multi-location o Momence Business tier.",
+      coffee:"Mismo. Roaster puede ofrecer descuento de volumen con 2 locales.",
+      misc:"Mayor complejidad fiscal con dos locales. Gestoría especializada."
+    },
+    scaleNote:"Local 2: inversión adicional ~85.000€ en año 3-4. Financiar con beneficios de local 1 + ICO ampliación. Condición: local 1 a 70%+ ocupación sostenida antes de abrir local 2."
+  }
+};
+
+Object.values(SCENARIOS).forEach(function(s){
+  s.totalInvestment = Object.values(s.invest).reduce(function(a,b){return a+b;},0);
+  s.totalFixed = Object.values(s.fixed).reduce(function(a,b){return a+b;},0);
+});
+
+const PHYS = { classCapacity:12, classesPerDay:5, daysPerMonth:26, avgTicket:18, recoverySessions:3, recoveryTicket:22, coffeeConversion:0.30, coffeeTicket:2.80 };
+
+function calcMonth(s, occPct) {
+  var occ = occPct/100;
+  var classRev = Math.round(PHYS.classCapacity * occ * PHYS.avgTicket * PHYS.classesPerDay * PHYS.daysPerMonth);
+  var recoveryRev = Math.round(2 * PHYS.recoverySessions * PHYS.recoveryTicket * PHYS.daysPerMonth * Math.min(occ*1.1, 0.85));
+  var coffeeRev = Math.round(PHYS.classCapacity * occ * PHYS.coffeeConversion * PHYS.coffeeTicket * PHYS.classesPerDay * PHYS.daysPerMonth);
+  var total = classRev + recoveryRev + coffeeRev;
+  var profit = total - s.totalFixed;
+  return { classRev: classRev, recoveryRev: recoveryRev, coffeeRev: coffeeRev, total: total, profit: profit };
+}
+
+function bePct(s) {
+  return Math.ceil((s.totalFixed / (PHYS.classCapacity * PHYS.avgTicket * PHYS.classesPerDay * PHYS.daysPerMonth))*100);
+}
+
+function buildROI(s) {
+  var occs = [25,28,33,40,46,52,56,60,63,65,67,68,70,71,72,73,74,75,76,77,77,78,78,80];
+  var cum = -s.totalInvestment;
+  var pts = [{m:0,cum:cum,occ:0}];
+  occs.forEach(function(occ,i){
+    var profit = calcMonth(s,occ).profit;
+    cum += profit;
+    pts.push({m:i+1,cum:Math.round(cum),occ:occ});
+  });
+  return pts;
+}
+
+function euro(n) {
+  return n.toLocaleString("es-ES") + "€";
+}
+
+const competitors = [
+  {name:"Hotcore Studios",location:"C/ Balmes 256 (Gràcia/Sant Gervasi)",rating:"4.9 — 12,500+ reviews ClassPass",concept:"Pilates + Funcional con calor a 35°C. 45 min.",priceEstimate:"~18-25€/sesión suelta, ~12-15€ en bonos",strengths:["Marca viral TikTok/IG","First mover en BCN","12,500+ reviews — comunidad enorme","Collabs Nobu, CASA SEAT"],weaknesses:["Solo 1 ubicación — no cubre F.Macià/Sarrià","Sin recovery room","Sin experiencia post-clase","Escala grande = impersonal"],threat:"ALTA"},
+  {name:"Serotonin Studio",location:"C/ Muntaner 519 + Josep Tarradellas",rating:"4.8 — 7,500+ reviews ClassPass",concept:"Pilates, Yoga, Barre, HIIT.",priceEstimate:"15-20€/clase, 60-115€/mes",strengths:["2 ubicaciones en expansión","Comunidad fuerte","Multidisciplinar"],weaknesses:["Sin heated classes","Sin recovery","Pilates no es el foco"],threat:"MEDIA-ALTA"},
+  {name:"Club Pilates Sant Gervasi",location:"Vía Augusta 189 (Sant Gervasi)",rating:"Nuevo — pocas reviews",concept:"Franquicia internacional. Reformer.",priceEstimate:"~100-160€/mes estimado",strengths:["Marca internacional","Tu zona target","Sistema de niveles"],weaknesses:["Franquicia genérica","Sin calor ni recovery","Sin comunidad local"],threat:"MEDIA"},
+  {name:"Beyoga BCN",location:"Av. Diagonal / Francesc Macià",rating:"Establecido desde 2015+",concept:"Pilates Clásico + Yoga. Grupos reducidos.",priceEstimate:"~40-60€ privada, ~20-30€ grupo",strengths:["Ubicación exacta zona target","Clientela fiel"],weaknesses:["Sin calor","Sin recovery","Modelo tradicional"],threat:"BAJA"}
+];
+const threatColors = {"ALTA":"#dc2626","MEDIA-ALTA":"#ea580c","MEDIA":"#d97706","BAJA":"#16a34a"};
+const TABS = ["resumen","modelo","inversion","proyecciones","equipo","competencia","riesgos"];
+const TAB_LABELS = {resumen:"Resumen",modelo:"Modelo",inversion:"Inversión",proyecciones:"Proyecciones",equipo:"Equipo",competencia:"Competencia",riesgos:"Riesgos"};
+
+var state = { tab: "resumen", scenario: "solo", occ: 58, compExp: null };
+
+function esc(s) {
+  if (s == null) return "";
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function tag(t) { return '<div class="tag">'+esc(t)+'</div>'; }
+function box(inner, cls) { return '<div class="box'+(cls?' '+cls:'')+'">'+inner+'</div>'; }
+function stat(lbl, val, color, note) {
+  return '<div class="stat"><div class="lbl">'+esc(lbl)+'</div><div class="val" style="color:'+(color||'#1c1917')+'">'+val+'</div>'+(note?'<div class="note">'+esc(note)+'</div>':'')+'</div>';
+}
+
+function scenarioPicker() {
+  return '<div class="scenario-picker">'+Object.values(SCENARIOS).map(function(sc){
+    var act = state.scenario===sc.id;
+    return '<button type="button" class="sc-btn'+(act?' active':'')+'" data-scenario="'+sc.id+'"><div class="n">'+esc(sc.name)+'</div><div class="t">'+esc(sc.tagline)+'</div></button>';
+  }).join('')+'</div>';
+}
+
+function prosConsList(items, positive) {
+  return items.map(function(p){
+    return '<div class="item"><span class="mark '+(positive?'green':'red')+'">'+(positive?'+':'−')+'</span>'+esc(p)+'</div>';
+  }).join('');
+}
+
+function drawChart(canvas, s) {
+  if (!canvas) return;
+  var dpr = window.devicePixelRatio || 1;
+  var rect = canvas.getBoundingClientRect();
+  var W = Math.max(rect.width || 320, 280);
+  var H = Math.round(W * (240/820));
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  canvas.style.height = H + "px";
+  var ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  var pts = buildROI(s);
+  var PAD = {t:24,r:24,b:44,l:72};
+  var cW = W-PAD.l-PAD.r, cH = H-PAD.t-PAD.b;
+  ctx.clearRect(0,0,W,H);
+  var allCum = pts.map(function(p){return p.cum;});
+  var minY = Math.min.apply(null,allCum)*1.1;
+  var maxY = Math.max.apply(null,allCum)*1.1;
+  function xS(m){ return PAD.l + (m/24)*cW; }
+  function yS(v){ return PAD.t + cH - ((v-minY)/(maxY-minY))*cH; }
+  [minY, minY+(maxY-minY)*0.25, minY+(maxY-minY)*0.5, minY+(maxY-minY)*0.75, maxY].forEach(function(v){
+    var y = yS(v);
+    ctx.strokeStyle="#f0ede9"; ctx.lineWidth=0.5; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(PAD.l,y); ctx.lineTo(PAD.l+cW,y); ctx.stroke();
+    ctx.fillStyle="#b0a89e"; ctx.font="10px -apple-system, sans-serif"; ctx.textAlign="right";
+    ctx.fillText(Math.round(v/1000)+"K€", PAD.l-6, y+4);
+  });
+  var y0 = yS(0);
+  ctx.strokeStyle="#e0d9d0"; ctx.lineWidth=1.5; ctx.setLineDash([5,3]);
+  ctx.beginPath(); ctx.moveTo(PAD.l,y0); ctx.lineTo(PAD.l+cW,y0); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle=accent; ctx.font="bold 10px -apple-system, sans-serif"; ctx.textAlign="left";
+  ctx.fillText("break-even", PAD.l+4, y0-5);
+  [0,3,6,9,12,15,18,21,24].forEach(function(mVal){
+    var x = xS(mVal);
+    ctx.fillStyle="#b0a89e"; ctx.textAlign="center"; ctx.font="10px -apple-system, sans-serif";
+    ctx.fillText(mVal===0?"Apertura":"M"+mVal, x, PAD.t+cH+18);
+    ctx.strokeStyle="#f0ede9"; ctx.lineWidth=0.5;
+    ctx.beginPath(); ctx.moveTo(x,PAD.t); ctx.lineTo(x,PAD.t+cH); ctx.stroke();
+  });
+  ctx.beginPath();
+  pts.forEach(function(p,i){
+    var x=xS(p.m), y=yS(p.cum);
+    if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.lineTo(xS(pts[pts.length-1].m),y0);
+  ctx.lineTo(xS(0),y0);
+  ctx.closePath();
+  var grad = ctx.createLinearGradient(0,PAD.t,0,PAD.t+cH);
+  grad.addColorStop(0,"rgba(21,128,61,0.15)");
+  grad.addColorStop(1,"rgba(21,128,61,0.02)");
+  ctx.fillStyle=grad; ctx.fill();
+  ctx.beginPath();
+  pts.forEach(function(p,i){
+    var x=xS(p.m), y=yS(p.cum);
+    if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle=accent; ctx.lineWidth=2.5; ctx.stroke();
+  var pb = null;
+  for (var i=0;i<pts.length;i++) {
+    if (pts[i].cum>=0 && pts[i].m>0) { pb = pts[i]; break; }
+  }
+  if (pb) {
+    var px=xS(pb.m), py=yS(pb.cum);
+    ctx.beginPath(); ctx.arc(px,py,6,0,Math.PI*2);
+    ctx.fillStyle=green; ctx.fill();
+    ctx.fillStyle=green; ctx.textAlign="left"; ctx.font="bold 11px -apple-system, sans-serif";
+    ctx.fillText("Payback M"+pb.m, px+9, py+4);
+  }
+  pts.filter(function(p){return p.m%6===0||p.m===0;}).forEach(function(p){
+    var x=xS(p.m), y=yS(p.cum);
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle=p.cum>=0?accent:red; ctx.fill();
+  });
+}
+
+function renderResumen() {
+  var scList = Object.values(SCENARIOS);
+  var pillars = [
+    ["① Clases heated boutique","Hot Sculpt / Hot Power / Hot Flow a 35°C. Grupos de 12 máximo. Las fundadoras cubren mañanas tempranas, tardes y fines de semana. Instructores autónomos cubren el mediodía."],
+    ["② Recovery Room (MVP)","Ice bath (3-6°C) + cabina infrarrojos. Post-clase o standalone. Primer estudio en la zona con este servicio. Modelo validado por Revive Spain en Madrid."],
+    ["③ Café con cerámica propia","Café de especialidad con roaster local partner. Vasos artesanales producidos por la fundadora. Diferenciador inimitable."],
+    ["④ Comunidad y eventos","Talleres cerámica, brunch mensual con restaurante local, corporate wellness para empresas zona Diagonal."]
+  ];
+  var supuestos = [
+    "Ocupación año 1: 25-68% (rampa realista — Hotcore tardó 6-8 meses en llenar).",
+    "Sueldos fundadoras: 0€ en año 1. Retribución vía resultado una vez cubiertos costes fijos.",
+    "Precio medio clase: 18€ — por debajo de la competencia para ganar cuota inicial.",
+    "Recovery y café: complementarios. El negocio es viable solo con clases a 47% ocupación.",
+    "Retail, talleres cerámica y eventos: NO en proyecciones. Todo upside."
+  ];
+  return box(tag("Oportunidad")+'<h3 class="serif">El primer estudio heated con recovery room en Francesc Macià / Sarrià-Sant Gervasi</h3><p class="txt">Hotcore (12.500+ reviews, marca viral) no cubre la zona oeste premium de Barcelona. Serotonin está en la zona pero sin calor ni recovery. Nadie en 2km combina clase heated + ice bath + infrarrojos + café en vasos de cerámica artesanal.</p>','hl')
+    +'<div class="grid-4">'+stat("Inversión Estudio Único","89.100€",accent)+stat("Capital propio","≤50.000€")+stat("Break-even","~47%",null,"sin sueldos fundadoras")+stat("Payback estimado","~32 meses",null,"año 2 a 75% occ.")+'</div>'
+    +box(tag("El concepto")+'<p class="italic">"Vienes a clase de hot fitness, pasas 20 minutos en el recovery room y te tomas un café de especialidad en una taza de cerámica hecha a mano. Todo en el mismo sitio, a 10 minutos de tu oficina en Diagonal."</p>')
+    +box(tag("Los cuatro pilares")+pillars.map(function(p){return '<div class="pillar"><div class="t">'+esc(p[0])+'</div><div class="d">'+esc(p[1])+'</div></div>';}).join(''))
+    +box(tag("Dos caminos de crecimiento")+'<div class="grid-2">'+scList.map(function(sc,i){
+      return '<div class="sc-card'+(i===0?' rec':'')+'">'+(i===0?'<span class="sc-badge">'+esc(sc.badge)+'</span>':'')+'<div class="sc-name">'+esc(sc.name)+'</div><div class="sc-desc">'+esc(sc.description)+'</div><div class="pros-cons" style="margin-top:8px"><div class="lbl green">PROS</div>'+prosConsList(sc.pros,true)+'<div class="lbl red" style="margin-top:6px">CONTRAS</div>'+prosConsList(sc.cons,false)+'</div></div>';
+    }).join('')+'</div>')
+    +box(tag("Supuestos conservadores para banco / inversor")+supuestos.map(function(n){return '<div class="bullet"><span class="dot">•</span>'+esc(n)+'</div>';}).join(''),'warn');
+}
+
+function renderModelo() {
+  var sections = [
+    {title:"① Clases heated — línea principal (≈80% ingresos)",color:accent,items:[
+      ["Hot Sculpt ★","Clase estrella. 45 min, 35°C, bajo impacto, ritmo alto. Grupos máx. 12."],
+      ["Hot Power","Más intensidad y funcional. Para quien quiere sudar de verdad."],
+      ["Hot Flow","Más suave, stretching, final meditativo. Principiantes y días de recovery."],
+      ["Clase suelta","22€ — competitivo vs Hotcore (25€). Primera clase: precio especial intro."],
+      ["Bono 10 clases","180€ (18€/clase). Ticket medio objetivo. Válido 3 meses."],
+      ["Membership mensual","109€/mes. Founders rate lanzamiento: 89€ (primeros 50)."],
+      ["ClassPass / Urban Sports Club","Alta GRATUITA para el estudio. Comisión ~50-70% del precio por reserva. Canal de descubrimiento, no de fidelización. Máximo 30% de plazas vía estas plataformas."]
+    ]},
+    {title:"② Recovery Room — diferenciador + ingreso complementario (≈12%)",color:"#0f766e",items:[
+      ["Ice Bath","Tanque 3-6°C. 1-2 personas. Sesión 10-15 min. Contenido viral garantizado."],
+      ["Cabina Infrarrojos","1-2 personas. Sesión 20-30 min. Recuperación muscular, circulación, longevidad."],
+      ["Add-on post-clase","8€ por sesión. Solo members. Reserva vía app."],
+      ["Sesión standalone","22€ — circuito ice + infra (45 min). Abierto a no-members."],
+      ["Recovery pass mensual","35€/mes — 4 sesiones. Add-on al membership de clase."]
+    ]},
+    {title:"③ Café de especialidad — retención y experiencia (≈8%)",color:"#7c3aed",items:[
+      ["Café en vaso de cerámica","2.80€. El vaso artesanal justifica precio premium."],
+      ["Welcome drink","Café gratis primera visita. Hook de conversión."],
+      ["Descuento members","20% en café para membership mensual."],
+      ["Talleres cerámica (upside)","35-50€/persona, grupos 8-10. 1-2 al mes. No incluido en proyecciones."]
+    ]}
+  ];
+  var schedule = [
+    ["L-V 7:00-7:45","Hot Flow","Fundadora 1 — antes del trabajo"],
+    ["L-V 13:00-13:45","Hot Sculpt","Instructor externo — mediodía"],
+    ["L-V 18:30-19:15","Hot Sculpt ★","Fundadora 1 o 2 — al salir del trabajo"],
+    ["L-V 19:30-20:15","Hot Power","Fundadora 2 o instructor externo"],
+    ["S 9:00-9:45","Hot Sculpt","Fundadora 1"],
+    ["S 10:30-11:15","Hot Flow","Fundadora 2"],
+    ["D (opcional)","Hot Sculpt / evento especial","Alta demanda fines de semana"]
+  ];
+  return box(tag("Tres líneas de ingreso, una sola experiencia"),'hl')
+    +sections.map(function(sec){
+      return box('<div class="sec-title" style="border-color:'+sec.color+'"><div class="t" style="color:'+sec.color+'">'+esc(sec.title)+'</div></div>'
+        +sec.items.map(function(it){return '<div class="model-row"><span class="l">'+esc(it[0])+'</span><span class="d">'+esc(it[1])+'</span></div>';}).join(''));
+    }).join('')
+    +box(tag("Distribución clases — semana tipo (compatible horario 9-18)")
+      +schedule.map(function(row,i){
+        return '<div class="schedule-row"><span class="h">'+esc(row[0])+'</span><span class="c">'+esc(row[1])+'</span><span class="w">'+esc(row[2])+'</span></div>';
+      }).join('')
+      +'<p style="font-size:11px;color:#a8a29e;margin:8px 0 0;line-height:1.5">~28-32 clases/mes. Fundadoras cubren ~55-60% (horarios compatibles con trabajo actual). Ajustar con encuesta pre-apertura.</p>');
+}
+
+function renderInversion() {
+  var s = SCENARIOS[state.scenario];
+  var investLines = Object.entries(s.invest).map(function(entry){
+    var k = entry[0], v = entry[1];
+    return '<div class="line-item"><div class="row"><span class="label">'+esc(INVEST_LABELS[k]||k)+'</span><span class="amt">'+euro(v)+'</span></div><div class="note">'+esc(s.investNotes[k])+'</div></div>';
+  }).join('');
+  var fixedLines = Object.entries(s.fixed).map(function(entry){
+    var k = entry[0], v = entry[1];
+    return '<div class="fixed-item"><div class="row"><span style="color:#57534e">'+esc(FIXED_LABELS[k]||k)+'</span><span style="font-weight:600">'+euro(v)+'</span></div><div class="note">'+esc(s.fixedNotes[k])+'</div></div>';
+  }).join('');
+  var timeline = [
+    ["Búsqueda de local","2-4 meses","Idealista comercial + agentes zona Sarrià. Requisitos: 100-130m², planta baja, altura ≥2.80m, potencia ≥30kW. Negociar 2-3 meses de carencia para la obra."],
+    ["Proyecto técnico","1-2 meses","Arquitecto/ingeniero con experiencia en locales fitness BCN. Planos, instalaciones, acústica, accesibilidad. ~2.000-3.000€."],
+    ["Licencia de actividad (BCN)","2-5 meses","El cuello de botella más crítico. NUNCA empieces la reforma hasta tener respuesta favorable del Ayuntamiento."],
+    ["Reforma + instalaciones","2-3 meses","Sala, vestuarios ×2, recovery room, recepción, coffee corner. Instalación calefacción infrarroja en la misma fase. Ampliación acometida eléctrica puede añadir 1-3 meses."],
+    ["Equipos + testing","2-4 semanas","Mats, equipos recovery, sonido, café. Prueba de calefacción 35°C con clase completa."],
+    ["TOTAL estimado","9-15 meses","Desde decisión hasta primera clase. Abre en SEPTIEMBRE o ENERO — evita verano."]
+  ];
+  var noNeg = [
+    "Fondo de maniobra: sin esto, un mes malo antes del break-even puede matar el negocio. Un banco lo exigirá.",
+    "Proyecto técnico + licencia BCN: puede tardar 2-5 meses. No empieces obra sin ella.",
+    "Aislamiento térmico: sin él la energía puede doblar. El instalador debe ver el local antes de firmar.",
+    "Formación pilates mat ANTES de abrir: sin certificación no podéis impartir clases legalmente."
+  ];
+  return scenarioPicker()
+    +box('<p class="txt">Inversión total <strong style="color:'+accent+'">'+euro(s.totalInvestment)+'</strong>. Con capital propio ≤50.000€, financiación externa necesaria: <strong style="color:'+red+'">'+euro(Math.max(0,s.totalInvestment-50000))+'</strong>. Vía ICO Emprendedoras (hasta 75.000€, tipo fijo) o préstamo bancario PYME.</p>','hl')
+    +box(tag("Partidas de inversión inicial")+investLines
+      +'<div class="total-row"><span>TOTAL INVERSIÓN</span><span style="font-size:15px;color:'+accent+'">'+euro(s.totalInvestment)+'</span></div>'
+      +'<div style="display:flex;justify-content:space-between"><span style="font-size:11.5px;color:#78716c">+ Depósito alquiler (2-3 meses)</span><span style="font-size:12px;font-weight:600;color:#78716c">'+euro(s.fixed.alquiler*3)+'</span></div>')
+    +box(tag("Costes fijos mensuales")+fixedLines
+      +'<div class="total-row" style="padding-top:8px;margin-top:5px"><span>TOTAL COSTES FIJOS</span><span style="font-size:14px;color:'+red+'">'+euro(s.totalFixed)+'/mes</span></div>')
+    +(state.scenario==="multi"?box(tag("Expansión — local 2 (año 3-4)")+'<p class="txt">'+esc(s.scaleNote)+'</p>','warn'):'')
+    +box(tag("Partidas no negociables")+noNeg.map(function(n){return '<div class="bullet"><span class="bang">!</span>'+esc(n)+'</div>';}).join(''),'warn')
+    +box(tag("Búsqueda de local + obra — ¿cuánto tiempo?")+timeline.map(function(row,i){
+      var last = i===timeline.length-1;
+      return '<div class="timeline-row'+(last?' last':'')+'"><span style="font-size:12px;font-weight:700;color:'+(last?accent:'#44403c')+'">'+esc(row[0])+'</span><span style="font-size:12px;font-weight:700;color:'+(last?accent:'#0f766e')+'">'+esc(row[1])+'</span><span style="font-size:11.5px;color:#57534e;line-height:1.45">'+esc(row[2])+'</span></div>';
+    }).join(''));
+}
+
+function renderProyecciones() {
+  var s = SCENARIOS[state.scenario];
+  var m = calcMonth(s, state.occ);
+  var be = bePct(s);
+  var occColor = state.occ>=be?green:red;
+  var occMsg = state.occ<be
+    ? "⚠ Pérdidas — faltan "+(be-state.occ)+"pp para break-even"
+    : "✓ Beneficio — "+(state.occ-be)+"pp sobre break-even";
+  var revRows = [
+    ["Clases heated", m.classRev, m.total?Math.round(m.classRev/m.total*100):0, accent],
+    ["Recovery Room", m.recoveryRev, m.total?Math.round(m.recoveryRev/m.total*100):0, "#0f766e"],
+    ["Café", m.coffeeRev, m.total?Math.round(m.coffeeRev/m.total*100):0, "#7c3aed"]
+  ];
+  var roadmap = [
+    {periodo:"Mes 1-2",label:"Soft opening",occ:28,nota:"Fundadoras + early birds. Testing técnico. Sin comunicación masiva."},
+    {periodo:"Mes 3-4",label:"Rampa captación",occ:42,nota:"ClassPass activo, Instagram lanzado, referidos. Primeras reseñas Google."},
+    {periodo:"Mes 5-6",label:"Crecimiento",occ:54,nota:"Corporate primeros contactos. Primer evento brunch. Memberships creciendo."},
+    {periodo:"Mes 7-9",label:"Madurez año 1",occ:65,nota:"Retención alta. Recovery amortizando. Valorar horario extra si hay lista de espera."},
+    {periodo:"Año 2",label:"Objetivo sostenido",occ:78,nota:"Memberships dominan vs bonos. Posible sueldo fundadoras. Evaluar opción local 2."}
+  ];
+  var metrics = [
+    ["Break-even (ocupación)", be+"%", "Sin sueldos fundadoras año 1."],
+    ["Break-even (ingresos)", euro(calcMonth(s,be).total)+"/mes", "Clases + recovery + café."],
+    ["Inversión total", euro(s.totalInvestment), "Incluyendo fondo de maniobra."],
+    ["Payback estimado", "~32 meses", "Occ. 78% estabilizada año 2."],
+    ["Ticket anual member", "1.308€", "12 × 109€ membership mensual."],
+    ["Margen a 68% occ.", Math.round((calcMonth(s,68).profit/calcMonth(s,68).total)*100)+"%", "Ratio en madurez año 1."]
+  ];
+  return scenarioPicker()
+    +box(tag("Simulador mensual")
+      +'<p style="font-size:11.5px;color:#57534e;margin-bottom:8px">Break-even a <strong style="color:'+occColor+'">'+be+'%</strong> de ocupación — encima de esa línea el negocio genera caja.</p>'
+      +'<div class="slider-wrap"><input type="range" id="occ-slider" min="20" max="90" step="1" value="'+state.occ+'"><span class="occ-val" style="color:'+occColor+'">'+state.occ+'%</span></div>'
+      +'<p style="font-size:10.5px;color:#a8a29e;margin-top:3px">'+occMsg+'</p>')
+    +'<div class="grid-3">'+stat("Ingresos/mes",euro(m.total),green)+stat("Costes fijos/mes",euro(s.totalFixed),red)+stat("Resultado/mes",(m.profit>=0?"+":"")+euro(m.profit),m.profit>=0?green:red)+'</div>'
+    +box(tag("Desglose ingresos ("+state.occ+"% ocupación)")+revRows.map(function(r){
+      return '<div class="rev-row"><div class="left"><span class="rev-dot" style="background:'+r[3]+'"></span><span>'+esc(r[0])+'</span><span style="font-size:10.5px;color:#a8a29e">'+r[2]+'%</span></div><span style="font-weight:700;color:'+r[3]+'">'+euro(r[1])+'</span></div>';
+    }).join('')
+      +'<div class="rev-row" style="border-bottom:none;padding-top:7px;font-weight:700"><span>Total</span><span style="color:'+green+'">'+euro(m.total)+'/mes</span></div>')
+    +box(tag("Tasa de retorno acumulada — 24 meses")+'<canvas id="roi-chart" class="chart" width="820" height="240"></canvas><p style="font-size:10.5px;color:#a8a29e;margin:6px 0 0">Rampa de ocupación 25%→80% en 24 meses. Sin sueldos fundadoras año 1. Payback estimado ~mes 32 estabilizando al 78% en año 2.</p>')
+    +box(tag("Roadmap de ocupación")+roadmap.map(function(p){
+      var pm = calcMonth(s,p.occ);
+      var c = pm.profit>=0?green:red;
+      return '<div class="roadmap-item" style="border-color:'+c+'"><div class="top"><div><span style="font-size:12.5px;font-weight:700">'+esc(p.periodo)+' — '+esc(p.label)+'</span><span style="font-size:11px;color:#78716c;margin-left:6px">'+p.occ+'% occ.</span></div><span style="font-size:13px;font-weight:700;color:'+c+'">'+(pm.profit>=0?"+":"")+euro(pm.profit)+'/mes</span></div><p style="font-size:11px;color:#a8a29e;margin:2px 0 0">'+esc(p.nota)+'</p></div>';
+    }).join(''))
+    +box(tag("Métricas clave para banco / inversor")+'<div class="grid-2">'+metrics.map(function(mt){
+      return '<div class="metric-card"><div class="lbl">'+esc(mt[0])+'</div><div class="val">'+esc(mt[1])+'</div><div class="note">'+esc(mt[2])+'</div></div>';
+    }).join('')+'</div>','hl');
+}
+
+function renderEquipo() {
+  var founders = [
+    {role:"Fundadora 1 — Operaciones + Clases",tasks:["Imparte Hot Flow 7:00 y Hot Sculpt 18:30 (L-V)","Hot Sculpt y Hot Flow sábado","Gestión diaria del estudio (reservas, incidencias)","Relación con proveedores y partners (roaster, limpieza)"]},
+    {role:"Fundadora 2 — Marca + Café + Clases",tasks:["Imparte Hot Power o Hot Sculpt 19:30 (L-V)","Clase o taller fin de semana","RRSS, contenido de marca, comunidad","Coffee corner — vasos cerámica, coordinación roaster"]}
+  ];
+  var extRows = [
+    ["N° inicial","2 instructores","Escalar a 3 si la demanda supera la oferta en mes 4-6."],
+    ["Contrato","Autónomo / freelance","Facturan por clase. Sin coste fijo — solo pagas cuando trabajan."],
+    ["Tarifa","~30€/clase","Rango BCN: 25-45€. Arrancar en 28-30€."],
+    ["Clases que cubren","Mediodía L-V (13:00) + refuerzo","~60-80 clases/mes cubiertas por externos."],
+    ["Coste mensual","~1.800-2.400€","Variable según demanda."],
+    ["Dónde encontrarles","Sportjob, InfoJobs, redes pilates BCN","Pedir experiencia heated fitness o ganas de formarse en el método."]
+  ];
+  return box('<h3 class="serif" style="font-size:17px;margin:0 0 6px">Equipo fundador y estructura operativa</h3><p class="txt">Las dos fundadoras son la columna vertebral de la operación. Mantienen sus trabajos (9-18) durante la pre-apertura y cubren los horarios de clase fuera de ese rango.</p>','hl')
+    +box(tag("Las fundadoras")+founders.map(function(p,i){
+      return '<div style="margin-bottom:'+(i===0?'12px':'0')+';padding-bottom:'+(i===0?'12px':'0')+';border-bottom:'+(i===0?'1px solid #f5f5f4':'none')+'"><div class="founder-role">'+esc(p.role)+'</div><div class="grid-2">'+p.tasks.map(function(t){
+        return '<div class="founder-task"><span class="arrow">→</span>'+esc(t)+'</div>';
+      }).join('')+'</div><div class="founder-note">Formación: Curso pilates mat 102h — Pilates10 Academy BCN (~700€/persona) — <strong>antes de la apertura</strong>.</div></div>';
+    }).join(''))
+    +box(tag("Instructores externos (autónomos)")+extRows.map(function(r){
+      return '<div class="fixed-item"><div class="row"><span style="color:#57534e">'+esc(r[0])+'</span><span style="font-weight:600">'+esc(r[1])+'</span></div><div class="note">'+esc(r[2])+'</div></div>';
+    }).join(''))
+    +box(tag("Limpieza")+'<p class="txt">1 persona part-time. Limpieza diaria vestuarios, sala y recovery. No negociable en estudio de calor. 650€/mes.</p>')
+    +box(tag("Retribución fundadoras")+'<p class="txt" style="margin-bottom:6px">Año 1: sueldo 0€. Retribución vía dividendo/resultado una vez cubiertos todos los costes fijos. Es el supuesto más conservador y el más creíble para banco o inversor.</p><p class="txt">Año 2 (si ocupación ≥65%): empezar a retribuir 1.500-2.000€/mes cada una. Incluir como coste en proyecciones de año 2 para validar sostenibilidad.</p>','warn');
+}
+
+function renderCompetencia() {
+  var adv = [
+    ["Zona sin competidor directo","Nadie hace heated fitness + recovery en F.Macià / Sarrià. First mover."],
+    ["Recovery Room integrado","Ice bath + infrarrojos. Revive Spain lo valida en Madrid. En BCN, nadie lo tiene así en estudio boutique."],
+    ["Cerámica inimitable","Los vasos los hace la fundadora. Hotcore no puede copiar esto mañana ni en un año."],
+    ["Escala boutique intencional","12 personas/clase. La impersonalidad de Hotcore es nuestra fortaleza."],
+    ["Fundadoras = la marca","Historia, cerámica, café — contenido auténtico que una franquicia no puede fabricar."]
+  ];
+  return box('<h3 class="serif" style="font-size:17px;margin:0 0 5px">Mapa competitivo — Barcelona 2026</h3><p class="txt">Hotcore domina heated fitness en BCN pero tiene un único local en Balmes 256 sin cubrir la zona oeste. <strong>Gap claro: heated fitness con recovery en Francesc Macià / Sarrià.</strong></p>','hl')
+    +competitors.map(function(c,i){
+      var open = state.compExp===i;
+      var tc = threatColors[c.threat];
+      return '<div class="box comp-box" data-comp="'+i+'"><div class="comp-hdr"><div><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px"><h4>'+esc(c.name)+'</h4><span class="threat-badge" style="background:'+tc+'15;color:'+tc+';border:1px solid '+tc+'30">'+esc(c.threat)+'</span></div><p class="comp-loc">'+esc(c.location)+' — '+esc(c.rating)+'</p></div><span class="comp-toggle">'+(open?'−':'+')+'</span></div>'
+        +(open?'<div class="comp-body"><p style="font-size:12px;color:#44403c;margin:0 0 8px">'+esc(c.concept)+' · '+esc(c.priceEstimate)+'</p><div class="grid-2"><div><div class="tag">Fortalezas</div><div class="comp-list">'+c.strengths.map(function(x){return '<div class="item"><span class="m" style="color:'+green+'">+</span>'+esc(x)+'</div>';}).join('')+'</div></div><div><div class="tag">Debilidades</div><div class="comp-list">'+c.weaknesses.map(function(x){return '<div class="item"><span class="m" style="color:'+red+'">−</span>'+esc(x)+'</div>';}).join('')+'</div></div></div></div>':'')
+        +'</div>';
+    }).join('')
+    +box(tag("Nuestra ventaja competitiva sostenible")+adv.map(function(a){
+      return '<div class="adv-item"><span class="chk">✓</span><strong>'+esc(a[0])+': </strong><span style="color:#57534e">'+esc(a[1])+'</span></div>';
+    }).join(''),'hl');
+}
+
+function renderRiesgos() {
+  var risks = [
+    {risk:"Licencia de actividad — Barcelona",sev:"ALTO",color:red,desc:"BCN es de las ciudades más lentas en licencias. Puede tardar 2-5 meses pagando alquiler sin ingresos.",mit:"Contratar arquitecto con experiencia en locales fitness BCN desde día 1. Negociar carencia de alquiler. No firmar reforma sin comunicación previa favorable del Ayuntamiento."},
+    {risk:"Ocupación baja los primeros 3 meses",sev:"ALTO",color:red,desc:"El negocio pierde dinero hasta el 47% de ocupación. Llegar ahí puede tardar 3-5 meses.",mit:"Fondo de maniobra cubre exactamente este periodo. Pre-venta de memberships founders antes de abrir (objetivo: 30 miembros). RRSS 3 meses antes. ClassPass desde día 1."},
+    {risk:"Compaginación empleo 9-18 con pre-apertura",sev:"MEDIO",color:"#ea580c",desc:"La fase de preparación dura 9-15 meses con los trabajos actuales. Riesgo de agotamiento.",mit:"Distribuir fases: legal y búsqueda en paralelo al trabajo. Reforma delegada en constructora. Formación pilates fines de semana. Planificar baja o excedencia para los 2-3 meses pre-apertura."},
+    {risk:"Factura energética desbocada",sev:"MEDIO",color:"#ea580c",desc:"Sin aislamiento correcto, calefacción infrarroja puede doblar la factura (900€ → 1.800€+).",mit:"El instalador debe evaluar el local antes de firmar la reforma. Aislamiento térmico como partida no negociable."},
+    {risk:"Escasez de instructores heated",sev:"MEDIO",color:"#ea580c",desc:"Instructores de heated fitness certificados son escasos en BCN. Hotcore los forma internamente.",mit:"Buscar 3 meses antes de abrir. Perfil: instructor pilates/funcional con ganas de formarse. Tarifa atractiva (30-35€/clase)."},
+    {risk:"Hotcore abre sede en la zona",sev:"MEDIO",color:"#ea580c",desc:"Si Hotcore expande a F.Macià, nuestra ventaja de first mover se reduce.",mit:"La diferenciación por recovery + cerámica + escala boutique es independiente de la ubicación. Su expansión valida el mercado."},
+    {risk:"Estacionalidad — verano BCN",sev:"BAJO",color:"#d97706",desc:"Julio-agosto la ciudad se vacía. Enero-febrero son los meses de mayor demanda fitness.",mit:"No abrir en verano. Target: septiembre o enero. Verano: recovery standalone para turistas, horario reducido."}
+  ];
+  return box('<h3 class="serif" style="font-size:17px;margin:0 0 5px">Análisis de riesgos y plan de mitigación</h3><p class="txt">Un banco o inversor espera que conozcas los riesgos y tengas respuestas claras. No los ocultes — demuestra que los has pensado.</p>','hl')
+    +risks.map(function(r){
+      return '<div class="box" style="border-left:4px solid '+r.color+'"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px"><span style="font-size:13px;font-weight:700">'+esc(r.risk)+'</span><span class="risk-sev" style="background:'+r.color+'15;color:'+r.color+';border:1px solid '+r.color+'30">'+esc(r.sev)+'</span></div><p style="font-size:12px;color:#57534e;margin:0 0 7px;line-height:1.45">'+esc(r.desc)+'</p><div class="risk-mit"><span class="lbl">Mitigación: </span><span class="txt">'+esc(r.mit)+'</span></div></div>';
+    }).join('');
+}
+
+var renderers = {
+  resumen: renderResumen,
+  modelo: renderModelo,
+  inversion: renderInversion,
+  proyecciones: renderProyecciones,
+  equipo: renderEquipo,
+  competencia: renderCompetencia,
+  riesgos: renderRiesgos
+};
+
+function render() {
+  var tabs = TABS.map(function(t){
+    return '<button type="button" class="tab-btn'+(state.tab===t?' active':'')+'" data-tab="'+t+'">'+TAB_LABELS[t]+'</button>';
+  }).join('');
+  var panels = TABS.map(function(t){
+    return '<div id="panel-'+t+'" class="panel'+(state.tab===t?' active':'')+'">'+(renderers[t]?renderers[t]():"")+'</div>';
+  }).join('');
+  document.getElementById("app").innerHTML =
+    '<div class="wrap">'+
+      '<header class="hdr">'+
+        '<div class="eyebrow">Business Plan — Confidencial</div>'+
+        '<h1 class="serif">Studio Boutique — Barcelona</h1>'+
+        '<p>Hot Fitness · Recovery Room · Café · Cerámica — Francesc Macià / Sarrià-Sant Gervasi · Mayo 2026</p>'+
+      '</header>'+
+      '<nav class="tabs" role="tablist">'+tabs+'</nav>'+
+      panels+
+      '<p class="footer">Business Plan Confidencial · Mayo 2026 · Barcelona · v4.0</p>'+
+    '</div>';
+  if (state.tab === "proyecciones") {
+    requestAnimationFrame(function(){
+      drawChart(document.getElementById("roi-chart"), SCENARIOS[state.scenario]);
+    });
+  }
+}
+
+document.getElementById("app").addEventListener("click", function(e) {
+  var t = e.target.closest("[data-tab]");
+  if (t) { state.tab = t.getAttribute("data-tab"); render(); return; }
+  var sc = e.target.closest("[data-scenario]");
+  if (sc) { state.scenario = sc.getAttribute("data-scenario"); render(); return; }
+  var comp = e.target.closest("[data-comp]");
+  if (comp) {
+    var idx = parseInt(comp.getAttribute("data-comp"), 10);
+    state.compExp = state.compExp === idx ? null : idx;
+    render();
+  }
+});
+
+document.getElementById("app").addEventListener("input", function(e) {
+  if (e.target.id === "occ-slider") {
+    state.occ = parseInt(e.target.value, 10);
+    render();
+  }
+});
+
+window.addEventListener("resize", function() {
+  if (state.tab === "proyecciones") {
+    drawChart(document.getElementById("roi-chart"), SCENARIOS[state.scenario]);
+  }
+});
+
+render();
+})();
+</script>
+</body>
+</html>
